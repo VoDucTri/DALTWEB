@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>Home | E-Shopper</title>
+    <title>Home | InternShop</title>
     <link href="~/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.0.1/css/font-awesome.css" rel="stylesheet">
     <link href="~/css/prettyPhoto.css" rel="stylesheet">
@@ -60,13 +60,7 @@
                 <div class="row">
                     <div class="col-sm-4">
                         <div class="logo pull-left">
-                            <a href="index.html"><img src="images/home/logo.png" alt="" /></a>
-                        </div>
-                        <div class="btn-group pull-right">
-                            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><img src="~/images/intern.png" width="100px" height="100px" alt="InTern Group" /></a>
-                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                                    aria-expanded="false" aria-label="Toggle navigation">
-                                <span class="navbar-toggler-icon"></span>
+                            <img src="images/home/logo.png" alt="" /></a>
                         </div>
                     </div>
                     <div class="col-sm-8">
@@ -78,8 +72,6 @@
                                 {
                                     <li><a asp-controller="Account" asp-action="Logout"><i class="fa fa-lock"></i>Hi, @User.Identity.Name, Logout</a></li>
                                     <li><a href="checkout.html"><i class="fa fa-crosshairs"></i> Checkout</a></li>
-                                    <li><a href="#"><i class="fa fa-user"></i> Account</a></li>
-                                    <li><a href="#"><i class="fa fa-star"></i> Wishlist</a></li>
                                 }
                                 else
                                 {
@@ -108,26 +100,11 @@
                         </div>
                         <div class="mainmenu pull-left">
                             <ul class="nav navbar-nav collapse navbar-collapse">
-                                <li><a asp-controller="Home" class="active">Home</a></li>
-                                <li class="dropdown">
-                                    <a asp-controller="Product">Shop<i class="fa fa-angle-down"></i></a>
-                                    <ul role="menu" class="sub-menu">
-                                        <li><a asp-controller="Category">Categories </a></li>
-                                        <li><a asp-controller="Product" asp-action="Details">Product Details</a></li>
-                                        <li><a asp-controller="Cart" asp-action="Checkout">Checkout</a></li>
-                                        <li><a asp-controller="Cart">Cart</a></li>
-                                        <li><a asp-controller="Category">Login</a></li>
-                                    </ul>
-                                </li>
-                                <li class="dropdown">
-                                    <a href="#">Blog<i class="fa fa-angle-down"></i></a>
-                                    <ul role="menu" class="sub-menu">
-                                        <li><a href="blog.html">Blog List</a></li>
-                                        <li><a href="blog-single.html">Blog Single</a></li>
-                                    </ul>
-                                </li>
-                                <li><a href="404.html">404</a></li>
-                                <li><a href="contact-us.html">Contact</a></li>
+                                <li><a asp-controller="Home" class="active">Trang chủ</a></li>
+                                <li><a asp-controller="product" class="active">Sản phẩm</a></li>
+                                <li><a asp-controller="category" class="active">Loại</a></li>
+                                <li><a asp-controller="cart" class="active">Giỏ hàng</a></li>
+
                             </ul>
                         </div>
                     </div>
@@ -267,13 +244,6 @@
                                 </a>
                                 <p>Cửa hàng 4</p>
                                 <h2>24 DEC 2023</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="address">
-                            <img src="images/home/map.png" alt="" />
-                            <p>505 S Atlantic Ave Virginia Beach, VA(Virginia)</p>
                         </div>
                     </div>
                 </div>
@@ -283,12 +253,18 @@
         <div class="footer-widget">
             <div class="container">
                 <div class="row">
+                        <div class="col-sm-2">
+                            <div class="single-widget">
+                                <h2>Logo</h2>
+                                <img src="~/media/products/internlogo.jpg" alt="" width="100%" />
+                            </div>
+                        </div>
                     <div class="col-sm-2">
                         <div class="single-widget">
-                            <h2>Service</h2>
+                            <h2>Dịch vụ</h2>
                             <ul class="nav nav-pills nav-stacked">
-                                <li><a href="#">Online Help: +84 xxx xxx</a></li>
-                                <li><a href="#">Contact Us: internShop@gmail.com</a></li>
+                                <li><a href="#">Giúp đỡ trực tuyến: +84 xxx xxx</a></li>
+                                <li><a href="#">Liên hệ để được giúp đỡ: internShop@gmail.com</a></li>
                                 <li><a href="https://www.facebook.com/profile.php?id=100009747556776">FaceBook</a></li>
                                 <li><a href="https://www.google.com/maps/dir/''/HUTECH+-+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+TP.HCM+(Hitech+Park+Campus),+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM,+%C4%90%C6%B0%E1%BB%9Dng+D1,+P.Long+Th%E1%BA%A1nh+M%E1%BB%B9,+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh,+Vi%E1%BB%87t+Nam/10.8408075,106.8063238,17z/data=!4m14!4m13!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!3e0?hl=vi-VN&entry=ttu">Address: InternShop</a></li>
                             </ul>
@@ -296,48 +272,20 @@
                     </div>
                     <div class="col-sm-2">
                         <div class="single-widget">
-                            <h2>Quock Shop</h2>
+                            <h2>Chính sách</h2>
                             <ul class="nav nav-pills nav-stacked">
-                                <li><a href="#">T-Shirt</a></li>
-                                <li><a href="#">Mens</a></li>
-                                <li><a href="#">Womens</a></li>
-                                <li><a href="#">Gift Cards</a></li>
-                                <li><a href="#">Shoes</a></li>
+                                <li><a href="#">Điều khoản sử dụng</a></li>
+                                <li><a href="#">Chính sách quyền riêng tư</a></li>
+                                <li><a href="#">Chính sách hoàn tiền</a></li>
+                                <li><a href="#">Chính sách thanh toán</a></li>
+                            </li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="single-widget">
-                            <h2>Policies</h2>
-                            <ul class="nav nav-pills nav-stacked">
-                                <li><a href="#">Terms of Use</a></li>
-                                <li><a href="#">Privecy Policy</a></li>
-                                <li><a href="#">Refund Policy</a></li>
-                                <li><a href="#">Billing System</a></li>
-                                <li><a href="#">Ticket System</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="single-widget">
-                            <h2>About Shopper</h2>
-                            <ul class="nav nav-pills nav-stacked">
-                                <li><a href="#">Company Information</a></li>
-                                <li><a href="#">Careers</a></li>
-                                <li><a href="#">Store Location</a></li>
-                                <li><a href="#">Affillate Program</a></li>
-                                <li><a href="#">Copyright</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-sm-3 col-sm-offset-1">
-                        <div class="single-widget">
-                            <h2>About Shopper</h2>
-                            <form action="#" class="searchform">
-                                <input type="text" placeholder="Your email address" />
-                                <button type="submit" class="btn btn-default"><i class="fa fa-arrow-circle-o-right"></i></button>
-                                <p>Get the most recent updates from <br />our site and be updated your self...</p>
-                            </form>
+                            <h2>Phương thức thanh toán</h2>
+                            <img src="~/media/products/banking.jpg" alt="" width="150%" />
                         </div>
                     </div>
 
