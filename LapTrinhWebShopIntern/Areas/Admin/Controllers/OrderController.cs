@@ -23,6 +23,22 @@ namespace LapTrinhWebShopIntern.Areas.Admin.Controllers
         {
 			var DetailsOrder = await _dataContext.OrderDetails.Include(od=>od.Product).Where(od=>od.OrderCode == ordercode).ToListAsync();
             return View(DetailsOrder);
-        }	
+        }
+        [HttpPost]
+        public async Task<IActionResult> Delete(string ordercode)
+        {
+            var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
+            if (order == null)
+            {
+                return NotFound();
+            }
+
+            _dataContext.Orders.Remove(order);
+            await _dataContext.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
     }
 }

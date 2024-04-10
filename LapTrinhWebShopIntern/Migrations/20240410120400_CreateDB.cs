@@ -5,27 +5,27 @@
 namespace LapTrinhWebShopIntern.Migrations
 {
     /// <inheritdoc />
-    public partial class CreateinDB : Migration
+    public partial class CreateDB : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<int>(
-                name: "ProductId1",
+                name: "OrderModelId",
                 table: "OrderDetails",
                 type: "int",
                 nullable: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_OrderDetails_ProductId1",
+                name: "IX_OrderDetails_OrderModelId",
                 table: "OrderDetails",
-                column: "ProductId1");
+                column: "OrderModelId");
 
             migrationBuilder.AddForeignKey(
-                name: "FK_OrderDetails_Products_ProductId1",
+                name: "FK_OrderDetails_Orders_OrderModelId",
                 table: "OrderDetails",
-                column: "ProductId1",
-                principalTable: "Products",
+                column: "OrderModelId",
+                principalTable: "Orders",
                 principalColumn: "Id");
         }
 
@@ -33,15 +33,15 @@ namespace LapTrinhWebShopIntern.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(
-                name: "FK_OrderDetails_Products_ProductId1",
+                name: "FK_OrderDetails_Orders_OrderModelId",
                 table: "OrderDetails");
 
             migrationBuilder.DropIndex(
-                name: "IX_OrderDetails_ProductId1",
+                name: "IX_OrderDetails_OrderModelId",
                 table: "OrderDetails");
 
             migrationBuilder.DropColumn(
-                name: "ProductId1",
+                name: "OrderModelId",
                 table: "OrderDetails");
         }
     }

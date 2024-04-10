@@ -58,29 +58,19 @@
             <!--header-middle-->
             <div class="container">
                 <div class="row">
-                    <div class="col-sm-4">
-                        <div class="logo pull-left">
-                            <img src="images/home/logo.png" alt="" /></a>
-                        </div>
+                    <div class="col-sm-4 text-center">
+                        <h1>Chào mừng đến với InternShop</h1>
                     </div>
                     <div class="col-sm-8">
                         <div class="shop-menu pull-right">
-                            <ul class="nav navbar-nav">
-
-                                <li><a href="cart"><i class="fa fa-shopping-cart"></i> Cart</a></li>
-                                @if (User.Identity?.IsAuthenticated ?? false)
-                                {
-                                    <li><a asp-controller="Account" asp-action="Logout"><i class="fa fa-lock"></i>Hi, @User.Identity.Name, Logout</a></li>
-                                    <li><a href="checkout.html"><i class="fa fa-crosshairs"></i> Checkout</a></li>
-                                }
-                                else
-                                {
-                                    <li><a asp-controller="Account" asp-action="Login"><i class="fa fa-lock"></i>Login</a></li>
-                                }
-                                <partial name="_LoginPartial" />
+                            <ul class="nav navbar-nav" style="display: flex; justify-content: space-around; align-items: center;">
+                                <li>
+                                    @Html.Partial("_LoginPartial")
+                                </li>
                             </ul>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div><!--/header-middle-->
@@ -100,12 +90,16 @@
                         </div>
                         <div class="mainmenu pull-left">
                             <ul class="nav navbar-nav collapse navbar-collapse">
-                                <li><a asp-controller="Home" class="active">Trang chủ</a></li>
-                                <li><a asp-controller="product" class="active">Sản phẩm</a></li>
-                                <li><a asp-controller="category" class="active">Loại</a></li>
-                                <li><a asp-controller="cart" class="active">Giỏ hàng</a></li>
-
+                                <li><a href="/admin">Trang chủ</a></li>
+                                <li><a href="/admin/product"> Sản phẩm</a></li>
+                                <li><a href="/admin/category"> Loại</a></li>
+                                <li><a href="/admin/brand"> Thương hiệu</a></li>
+                                <li><a href="/admin/Order"> Đặt hàng</a></li>
+                                <li><a href="cart"> Giỏ hàng</a></li>
                             </ul>
+
+
+
                         </div>
                     </div>
                     <div class="col-sm-3">
@@ -265,7 +259,7 @@
                             <ul class="nav nav-pills nav-stacked">
                                 <li><a href="#">Giúp đỡ trực tuyến: +84 xxx xxx</a></li>
                                 <li><a href="#">Liên hệ để được giúp đỡ: internShop@gmail.com</a></li>
-                                <li><a href="https://www.facebook.com/profile.php?id=100009747556776">FaceBook</a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=100009747556776">Facebook</a></li>
                                 <li><a href="https://www.google.com/maps/dir/''/HUTECH+-+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+TP.HCM+(Hitech+Park+Campus),+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM,+%C4%90%C6%B0%E1%BB%9Dng+D1,+P.Long+Th%E1%BA%A1nh+M%E1%BB%B9,+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh,+Vi%E1%BB%87t+Nam/10.8408075,106.8063238,17z/data=!4m14!4m13!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!3e0?hl=vi-VN&entry=ttu">Address: InternShop</a></li>
                             </ul>
                         </div>

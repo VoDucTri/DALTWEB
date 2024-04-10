@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LapTrinhWebShopIntern.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240408094044_CreateinDB")]
-    partial class CreateinDB
+    [Migration("20240410120400_CreateDB")]
+    partial class CreateDB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -158,6 +158,9 @@ namespace LapTrinhWebShopIntern.Migrations
                     b.Property<string>("OrderCode")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("OrderModelId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
@@ -174,6 +177,8 @@ namespace LapTrinhWebShopIntern.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("OrderModelId");
 
                     b.HasIndex("ProductId1");
 
@@ -380,6 +385,10 @@ namespace LapTrinhWebShopIntern.Migrations
 
             modelBuilder.Entity("LapTrinhWebShopIntern.Models.OrderDetails", b =>
                 {
+                    b.HasOne("LapTrinhWebShopIntern.Models.OrderModel", null)
+                        .WithMany("OrderDetails")
+                        .HasForeignKey("OrderModelId");
+
                     b.HasOne("LapTrinhWebShopIntern.Models.ProductModel", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId1");
@@ -455,6 +464,11 @@ namespace LapTrinhWebShopIntern.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("LapTrinhWebShopIntern.Models.OrderModel", b =>
+                {
+                    b.Navigation("OrderDetails");
                 });
 #pragma warning restore 612, 618
         }
