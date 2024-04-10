@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace LapTrinhWebShopIntern.Areas.Admin.Controllers
 {
 	[Area("Admin")]
-	[Authorize]
+	[Authorize(Roles =SD.Role_Admin)]
 	public class ProductController : Controller
 	{
 		private readonly DataContext _dataContext;
