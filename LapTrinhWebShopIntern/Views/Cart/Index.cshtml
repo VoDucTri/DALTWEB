@@ -58,8 +58,16 @@
                             <td><a class="btn btn-danger btn-sm" asp-controller="Cart" asp-action="Clear"> Clear </a></td>
                             @if (User.Identity?.IsAuthenticated ?? false)
                             {
-                                <td><a class="btn btn-primary btn-sm" asp-controller="Checkout" asp-action="Checkout"> Checkout </a></td>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <td><a class="btn btn-primary btn-sm" asp-controller="Checkout" asp-action="Checkout">Checkout</a></td>
+                                }
+                                else
+                                {
+                                    <td><a class="btn btn-primary btn-sm" asp-controller="Checkout" asp-action="Checkout">Order</a></td>
+                                }
                             }
+
                         </tr>
                     }
                     else
@@ -72,4 +80,5 @@
             </table>
         </div>
     </div>
-</section> <!--/#cart_items-->
+</section>
+<a href="/" class="btn btn-primary mb-3">Quay về trang chủ</a>

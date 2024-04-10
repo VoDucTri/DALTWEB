@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace LapTrinhWebShopIntern.Areas.Admin.Controllers
 {
@@ -24,19 +25,28 @@ namespace LapTrinhWebShopIntern.Areas.Admin.Controllers
 			var DetailsOrder = await _dataContext.OrderDetails.Include(od=>od.Product).Where(od=>od.OrderCode == ordercode).ToListAsync();
             return View(DetailsOrder);
         }
-        [HttpPost]
         public async Task<IActionResult> Delete(string ordercode)
         {
-            var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
-            if (order == null)
-            {
-                return NotFound();
-            }
+                var order = await _dataContext.Orders.FirstOrDefaultAsync(o => o.OrderCode == ordercode);
+                if (order == null)
+                {
+                    return NotFound();
+                }
 
-            _dataContext.Orders.Remove(order);
-            await _dataContext.SaveChangesAsync();
+                // Xóa tất cả các chi tiết đơn hàng liên quan
+                var orderDetails = await _dataContext.OrderDetails.Where(od => od.OrderCode == ordercode).ToListAsync();
+                foreach (var orderDetail in orderDetails)
+                {
+                    _dataContext.OrderDetails.Remove(orderDetail);
+                }
 
-            return RedirectToAction(nameof(Index));
+                // Xóa đơn hàng chính
+                _dataContext.Orders.Remove(order);
+
+                await _dataContext.SaveChangesAsync();
+
+                TempData["success"] = "Đơn hàng đã được xóa thành công";
+                return RedirectToAction(nameof(Index));
         }
 
 

@@ -32,22 +32,34 @@ namespace LapTrinhWebShopIntern.Controllers
                 _dataContext.Add(orderItem);
                 _dataContext.SaveChanges();
                 List<CartItemModel> cartItems = HttpContext.Session.GetJson<List<CartItemModel>>("Cart") ?? new List<CartItemModel>();
-                foreach (var cart in cartItems) 
+                foreach (var cart in cartItems)
                 {
                     var oderdetails = new OrderDetails();
                     oderdetails.UserName = userEmail;
                     oderdetails.OrderCode = ordercode;
                     oderdetails.ProductId = cart.ProductId;
                     oderdetails.Price = cart.Price;
-                    oderdetails.Quantity=cart.Quantity;
+                    oderdetails.Quantity = cart.Quantity;
                     _dataContext.Add(oderdetails);
-                    _dataContext.SaveChanges(); 
+                    _dataContext.SaveChanges();
                 }
                 HttpContext.Session.Remove("Cart");
-                TempData["Success"] = "Checkout thành công, vui lòng duyệt chờ đơn hàng";
+
+                // Kiểm tra vai trò của người dùng và gán thông báo phù hợp
+                if (User.IsInRole("Admin"))
+                {
+                    TempData["Success"] = "Checkout thành công, vui lòng chờ duyệt đơn hàng";
+                }
+                else
+                {
+                    TempData["Success"] = "Order thành công, vui lòng chờ duyệt đơn hàng";
+                }
+
                 return RedirectToAction("Index", "Cart"); // trở về trang index và cart
             }
             return View();
         }
+
     }
 }
+
