@@ -5,11 +5,19 @@ using LapTrinhWebShopIntern.Models;
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
+//var connectionString = builder.Configuration.GetConnectionString("DataContextConnection") ?? throw new InvalidOperationException("Connection string 'DataContextConnection' not found.");
 //Connection db
 builder.Services.AddDbContext<DataContext>(options =>
 {
 	options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnection"]);
 });
+
+//builder.Services.AddDefaultIdentity<AppUserModel>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<DataContext>();
+builder.Services.AddIdentity<AppUserModel, IdentityRole>()
+		.AddDefaultTokenProviders()
+		.AddDefaultUI()
+		.AddEntityFrameworkStores<DataContext>();
+builder.Services.AddRazorPages();
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -22,8 +30,8 @@ builder.Services.AddSession(options =>
 });
 
 
-builder.Services.AddIdentity<AppUserModel, IdentityRole>()
-	.AddEntityFrameworkStores<DataContext>().AddDefaultTokenProviders();
+//builder.Services.AddIdentity<AppUserModel, IdentityRole>()
+//	.AddEntityFrameworkStores<DataContext>().AddDefaultTokenProviders();
 
 builder.Services.Configure<IdentityOptions>(options =>
 {
@@ -35,7 +43,13 @@ builder.Services.Configure<IdentityOptions>(options =>
 	options.Password.RequiredLength = 4;
 	options.User.RequireUniqueEmail = true;
 });
+builder.Services.ConfigureApplicationCookie(option =>
+{
+	option.LoginPath = $"/Identity/Account/Login";
+    option.LoginPath = $"/Identity/Account/Logout";
+    option.LoginPath = $"/Identity/Account/AccessDenied";
 
+});
 var app = builder.Build();
 
 app.UseStatusCodePagesWithRedirects("/Home/Error?statuscode={0}");
@@ -47,7 +61,7 @@ if (!app.Environment.IsDevelopment())
 	app.UseExceptionHandler("/Home/Error");
 }
 app.UseStaticFiles();
-
+app.MapRazorPages();
 app.UseRouting();
 
 app.UseAuthentication();

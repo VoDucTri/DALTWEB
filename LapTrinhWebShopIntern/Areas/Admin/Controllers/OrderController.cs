@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LapTrinhWebShopIntern.Areas.Admin.Controllers
 {
-	[Area("Admin")]
-	[Authorize]
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
 
-	public class OrderController : Controller
+    public class OrderController : Controller
     {
 		private readonly DataContext _dataContext;
 		public OrderController(DataContext context)

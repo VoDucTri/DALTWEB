@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace LapTrinhWebShopIntern.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
+    [Authorize(Roles = SD.Role_Admin)]
     public class BrandController : Controller
     {
         private readonly DataContext _dataContext;
