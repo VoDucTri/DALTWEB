@@ -233,7 +233,7 @@ namespace LapTrinhWebShopIntern.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("decimal(8,2");
+                        .HasColumnType("decimal(8,2)");
 
                     b.Property<string>("slug")
                         .HasColumnType("nvarchar(max)");
@@ -387,7 +387,7 @@ namespace LapTrinhWebShopIntern.Migrations
                         .HasForeignKey("OrderModelId");
 
                     b.HasOne("LapTrinhWebShopIntern.Models.ProductModel", "Product")
-                        .WithMany()
+                        .WithMany("OrderDetails")
                         .HasForeignKey("ProductId1");
 
                     b.Navigation("Product");
@@ -396,7 +396,7 @@ namespace LapTrinhWebShopIntern.Migrations
             modelBuilder.Entity("LapTrinhWebShopIntern.Models.ProductModel", b =>
                 {
                     b.HasOne("LapTrinhWebShopIntern.Models.BrandModel", "Brand")
-                        .WithMany()
+                        .WithMany("Products")
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -463,7 +463,17 @@ namespace LapTrinhWebShopIntern.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("LapTrinhWebShopIntern.Models.BrandModel", b =>
+                {
+                    b.Navigation("Products");
+                });
+
             modelBuilder.Entity("LapTrinhWebShopIntern.Models.OrderModel", b =>
+                {
+                    b.Navigation("OrderDetails");
+                });
+
+            modelBuilder.Entity("LapTrinhWebShopIntern.Models.ProductModel", b =>
                 {
                     b.Navigation("OrderDetails");
                 });

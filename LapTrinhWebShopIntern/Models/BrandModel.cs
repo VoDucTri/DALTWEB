@@ -14,5 +14,6 @@ namespace LapTrinhWebShopIntern.Models
 		public string Slug { get; set;}
 
 		public int Status { get; set; } // trình trạng ẩn hiện 
+		public List<ProductModel> Products { get; set; }
 	}
 }

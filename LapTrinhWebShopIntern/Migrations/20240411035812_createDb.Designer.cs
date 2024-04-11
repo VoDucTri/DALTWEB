@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LapTrinhWebShopIntern.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20240407095007_CreateCheckout")]
-    partial class CreateCheckout
+    [Migration("20240411035812_createDb")]
+    partial class createDb
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -158,10 +158,16 @@ namespace LapTrinhWebShopIntern.Migrations
                     b.Property<string>("OrderCode")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("OrderModelId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("ProductId")
+                    b.Property<long>("ProductId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("ProductId1")
                         .HasColumnType("int");
 
                     b.Property<int>("Quantity")
@@ -171,6 +177,10 @@ namespace LapTrinhWebShopIntern.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("OrderModelId");
+
+                    b.HasIndex("ProductId1");
 
                     b.ToTable("OrderDetails");
                 });
@@ -226,7 +236,7 @@ namespace LapTrinhWebShopIntern.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("decimal(8,2");
+                        .HasColumnType("decimal(8,2)");
 
                     b.Property<string>("slug")
                         .HasColumnType("nvarchar(max)");
@@ -373,10 +383,23 @@ namespace LapTrinhWebShopIntern.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("LapTrinhWebShopIntern.Models.OrderDetails", b =>
+                {
+                    b.HasOne("LapTrinhWebShopIntern.Models.OrderModel", null)
+                        .WithMany("OrderDetails")
+                        .HasForeignKey("OrderModelId");
+
+                    b.HasOne("LapTrinhWebShopIntern.Models.ProductModel", "Product")
+                        .WithMany("OrderDetails")
+                        .HasForeignKey("ProductId1");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("LapTrinhWebShopIntern.Models.ProductModel", b =>
                 {
                     b.HasOne("LapTrinhWebShopIntern.Models.BrandModel", "Brand")
-                        .WithMany()
+                        .WithMany("Products")
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -441,6 +464,21 @@ namespace LapTrinhWebShopIntern.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("LapTrinhWebShopIntern.Models.BrandModel", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("LapTrinhWebShopIntern.Models.OrderModel", b =>
+                {
+                    b.Navigation("OrderDetails");
+                });
+
+            modelBuilder.Entity("LapTrinhWebShopIntern.Models.ProductModel", b =>
+                {
+                    b.Navigation("OrderDetails");
                 });
 #pragma warning restore 612, 618
         }
