@@ -90,12 +90,12 @@
                         </div>
                         <div class="mainmenu pull-left">
                             <ul class="nav navbar-nav collapse navbar-collapse">
-                                <li><a href="/admin">Trang chủ</a></li>
-                                <li><a href="/admin/product"> Sản phẩm</a></li>
+                                <li><a href="/Home/Index">Trang chủ</a></li>
+                               @*  <li><a href="/admin/product"> Sản phẩm</a></li> thay đổi ngày 12/4
                                 <li><a href="/admin/category"> Loại</a></li>
-                                <li><a href="/admin/brand"> Thương hiệu</a></li>
+                                <li><a href="/admin/brand"> Thương hiệu</a></li> *@
                                 <li><a href="/admin/Order"> Danh sách đặt hàng</a></li>
-                                <li><a href="cart"> Giỏ hàng</a></li>
+                                <li><a href="/cart/Index"> Giỏ hàng</a></li>
                             </ul>
 
 
@@ -200,7 +200,7 @@
                             <div class="video-gallery text-center">
                                 <a href="#">
                                     <div class="iframe-img">
-                                        <img src="images/chinhanh1.jpg" alt="" />
+                                        <img src="~/images/chinhanh1.jpg" alt="" />
                                     </div>
                                     <div class="overlay-icon">
                                         <i class="fa fa-play-circle-o"></i>
@@ -215,7 +215,7 @@
                             <div class="video-gallery text-center">
                                 <a href="#">
                                     <div class="iframe-img">
-                                        <img src="images/phongvu.jpg" alt="" />
+                                        <img src="~/images/phongvu.jpg" alt="" />
                                     </div>
                                     <div class="overlay-icon">
                                         <i class="fa fa-play-circle-o"></i>
@@ -230,62 +230,63 @@
                             <div class="video-gallery text-center">
                                 <a href="#">
                                     <div class="iframe-img">
-                                        <img src="images/chinhanh3.jpg" alt="" />
+                                        <img src="~/images/chinhanh3.jpg" alt="" />
                                     </div>
                                     <div class="overlay-icon">
                                         <i class="fa fa-play-circle-o"></i>
+
                                     </div>
                                 </a>
                                 <p>Cửa hàng 4</p>
                                 <h2>24 DEC 2023</h2>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="footer-widget">
-            <div class="container">
-                <div class="row">
+            <div class="footer-widget">
+                <div class="container">
+                    <div class="row">
                         <div class="col-sm-2">
                             <div class="single-widget">
-                                <h2>Logo</h2>
+                                @* <h2>Logo</h2> *@
                                 <img src="~/media/products/internlogo.jpg" alt="" width="100%" />
                             </div>
                         </div>
-                    <div class="col-sm-2">
-                        <div class="single-widget">
-                            <h2>Dịch vụ</h2>
-                            <ul class="nav nav-pills nav-stacked">
-                                <li><a href="#">Giúp đỡ trực tuyến: +84 xxx xxx</a></li>
-                                <li><a href="#">Liên hệ để được giúp đỡ: internShop@gmail.com</a></li>
-                                <li><a href="https://www.facebook.com/profile.php?id=100009747556776">Facebook</a></li>
-                                <li><a href="https://www.google.com/maps/dir/''/HUTECH+-+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+TP.HCM+(Hitech+Park+Campus),+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM,+%C4%90%C6%B0%E1%BB%9Dng+D1,+P.Long+Th%E1%BA%A1nh+M%E1%BB%B9,+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh,+Vi%E1%BB%87t+Nam/10.8408075,106.8063238,17z/data=!4m14!4m13!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!3e0?hl=vi-VN&entry=ttu">Address: InternShop</a></li>
-                            </ul>
+                        <div class="col-sm-2">
+                            <div class="single-widget">
+                                <h2>Dịch vụ</h2>
+                                <ul class="nav nav-pills nav-stacked">
+                                    <li><a href="#">Giúp đỡ trực tuyến: +84 xxx xxx</a></li>
+                                    <li><a href="#">Liên hệ để được giúp đỡ: internShop@gmail.com</a></li>
+                                    <li><a href="https://www.facebook.com/profile.php?id=100009747556776">Facebook</a></li>
+                                    <li><a href="https://www.google.com/maps/dir/''/HUTECH+-+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+TP.HCM+(Hitech+Park+Campus),+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM,+%C4%90%C6%B0%E1%BB%9Dng+D1,+P.Long+Th%E1%BA%A1nh+M%E1%BB%B9,+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh,+Vi%E1%BB%87t+Nam/10.8408075,106.8063238,17z/data=!4m14!4m13!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!1m5!1m1!1s0x3175274f07046f89:0x3a9cb196c5e1a7de!2m2!1d106.8088987!2d10.8408075!3e0?hl=vi-VN&entry=ttu">Address: InternShop</a></li>
+                                </ul>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="single-widget">
-                            <h2>Chính sách</h2>
-                            <ul class="nav nav-pills nav-stacked">
-                                <li><a href="#">Điều khoản sử dụng</a></li>
-                                <li><a href="#">Chính sách quyền riêng tư</a></li>
-                                <li><a href="#">Chính sách hoàn tiền</a></li>
-                                <li><a href="#">Chính sách thanh toán</a></li>
-                            </li>
-                            </ul>
+                        <div class="col-sm-2">
+                            <div class="single-widget">
+                                <h2>Chính sách</h2>
+                                <ul class="nav nav-pills nav-stacked">
+                                    <li><a href="#">Điều khoản sử dụng</a></li>
+                                    <li><a href="#">Chính sách quyền riêng tư</a></li>
+                                    <li><a href="#">Chính sách hoàn tiền</a></li>
+                                    <li><a href="#">Chính sách thanh toán</a></li>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="single-widget">
-                            <h2>Phương thức thanh toán</h2>
-                            <img src="~/media/products/banking.jpg" alt="" width="150%" />
+                        <div class="col-sm-2">
+                            <div class="single-widget">
+                                <h2>Phương thức thanh toán</h2>
+                                <img src="~/media/products/banking.jpg" alt="" width="150%" />
+                            </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
             </div>
-        </div>
     </footer><!--/Footer-->
     <script src="~/js/jquery.js"></script>
     <script src="~/js/bootstrap.min.js"></script>
